@@ -128,7 +128,7 @@ for j,(sig,lab,colr) in enumerate(SIG):
         if d: b.set_hatch('////'); b.set_edgecolor('black'); b.set_alpha(0.45); b.set_linewidth(0.5)
         check.append(("Fig2",SHORT[s],lab+(" [not estimable]" if d else ""),v))
 ax.axhline(0,color='black',lw=0.7); ax.set_xticks(x); ax.set_xticklabels([SHORT[s] for s in seasons])
-ax.set_ylabel('EpiEstim lead time against the 4.94% threshold (days)\n(positive = earlier)')
+ax.set_ylabel('Lead time against the 4.94% threshold\n(days; positive = earlier)')   # shorter: the long label was cut off at the top of the figure
 from matplotlib.patches import Patch
 h,l=ax.get_legend_handles_labels()
 h.append(Patch(facecolor='white',edgecolor='black',hatch='////',lw=0.5)); l.append('R(t) not estimable (no admissions before onset)')
