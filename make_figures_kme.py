@@ -6,7 +6,8 @@ Same data and same calculations as generate_figures.py (flux_data.csv,
 chp_respiratory_cleaned.csv, epiestim_admissions_results.csv; CHP 4.94% and the
 data-derived RSV 1.87%). Only the drawing changes:
 
-  Fig 1  one positivity scale and one R(t) scale across the three panels
+  Fig 1  one positivity scale and one R(t) scale across the three panels,
+         with tick labels on every panel
   Fig 2  bars added for all-ages, 0-5 and 65+ admissions
   Fig 4  standard error in place of standard deviation; age groups in age
          order; ILI rates in their own panel
@@ -100,14 +101,13 @@ for k,(ax,(title,st,en,src,col,th,sim,sisd,color,ispct)) in enumerate(zip(axes,p
     ax2.plot(dates[ti],va,color='black',lw=1.2,label='R(t)'); ax2.axhline(1.0,color='black',ls=':',lw=0.7,alpha=0.6)
     ax.set_ylim(0,32); ax2.set_ylim(0,2.0)          # one scale on each axis, all panels
     ax.set_title(title,fontweight='bold',loc='left')
+    # tick labels on both y-axes of every panel (KME, 30 Nov 2026); axis titles on the outer panels only
     if k==0: ax.set_ylabel('Positivity (%)')
-    else: ax.set_yticklabels([])
     if k==2: ax2.set_ylabel('R(t)')
-    else: ax2.set_yticklabels([])
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%b\n%Y')); ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
-    if k==0:
+    if k==1:   # panel B has clear space top left; in panel A the legend would cover the peak
         l1,la1=ax.get_legend_handles_labels(); l2,la2=ax2.get_legend_handles_labels()
-        ax.legend(l1+l2,la1+la2,loc='upper right',framealpha=0.9,borderaxespad=0.2)
+        ax2.legend(l1+l2,la1+la2,loc='upper left',framealpha=0.9,borderaxespad=0.2)
     check.append(("Fig1",title,"peak positivity %",round(float(np.max(disp)),2)))
     check.append(("Fig1",title,"max R(t)",round(float(np.max(va)),3)))
     assert np.max(disp)<32 and np.max(va)<2.0
