@@ -25,8 +25,9 @@ from PIL import Image
 
 DATA, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(OUT, exist_ok=True)
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.labelsize':8.5,'axes.titlesize':9,
- 'xtick.labelsize':7.5,'ytick.labelsize':7.5,'legend.fontsize':7,'savefig.dpi':300,
+# PLOS figure rule: Arial, Times or Symbol, 8 to 12 pt (Liberation Sans is the metric-compatible fallback where Arial is absent)
+plt.rcParams.update({'font.family':'sans-serif','font.sans-serif':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8,'axes.labelsize':8.5,'axes.titlesize':9,
+ 'xtick.labelsize':8,'ytick.labelsize':8,'legend.fontsize':8,'savefig.dpi':300,
  'savefig.bbox':'tight','axes.spines.top':False,'axes.spines.right':False})
 FLU='#2166AC'; RSV='#D6604D'; GRAY='#999999'; THR='#E31A1C'
 FLU_TH=0.0494; RSV_TH=1.87
@@ -156,7 +157,7 @@ for ax,CH,colr,ttl,pad in [(axa,ADMCH,'#4DAF4A','A  Hospital admissions',25),(ax
         v=preonset(col); n=len(v); mu=float(np.mean(v)); sd=float(np.std(v,ddof=1)) if n>1 else float('nan')
         se=sd/np.sqrt(n) if n>1 else float('nan')
         ax.barh(i,mu,color=colr,height=0.65,xerr=None if n==1 else se,error_kw=dict(ecolor='#333333',elinewidth=0.9,capsize=2.5))
-        ax.text(mu+(0 if n==1 else se)+pad,i,f'n = {n}',va='center',fontsize=7,color='#555555')
+        ax.text(mu+(0 if n==1 else se)+pad,i,f'n = {n}',va='center',fontsize=8,color='#555555')
         check.append(("Fig4",lab,"mean % change",round(mu,1))); check.append(("Fig4",lab,"SD",round(sd,1)))
         check.append(("Fig4",lab,"SE",round(se,1))); check.append(("Fig4",lab,"n seasons",n))
     ax.set_yticks(range(len(CH))); ax.set_yticklabels([c[1] for c in CH]); ax.invert_yaxis()

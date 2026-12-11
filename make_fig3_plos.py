@@ -10,8 +10,9 @@ import numpy as np, pandas as pd, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'axes.labelsize':8.5,
- 'axes.titlesize':12,'xtick.labelsize':7.5,'ytick.labelsize':7.5,'legend.fontsize':8,
+# PLOS figure rule: Arial, Times or Symbol, 8 to 12 pt (Liberation Sans is the metric-compatible fallback where Arial is absent)
+plt.rcParams.update({'font.family':'sans-serif','font.sans-serif':['Arial','Liberation Sans','DejaVu Sans'],'font.size':8,'axes.labelsize':8.5,
+ 'axes.titlesize':12,'xtick.labelsize':8,'ytick.labelsize':8,'legend.fontsize':8,
  'figure.dpi':200,'savefig.dpi':300,'savefig.bbox':'tight',
  'axes.spines.top':False,'axes.spines.right':False})
 FLU='#2166AC'; RSV='#D6604D'; GRAY='#999999'
@@ -124,7 +125,7 @@ for ax, (grp, col) in zip(axes, [('Influenza', FLU), ('RSV', RSV)]):
     ax.set_xlabel('Signal-to-noise ratio\n(peak positivity / non-season SD)')
     ax.set_xlim(0, 30)
     ax.text(0.97, 0.05, f'Spearman $\\rho$ = {rho:+.2f}\nexact permutation $p$ = {p:.2f}',
-            transform=ax.transAxes, ha='right', va='bottom', fontsize=7, color=MUTED,
+            transform=ax.transAxes, ha='right', va='bottom', fontsize=8, color=MUTED,
             bbox=dict(boxstyle='round,pad=0.4', fc='white', ec=GRAY, lw=0.6, alpha=0.9))
 
 # selective direct labels: only the two seasons that make the point
@@ -135,7 +136,7 @@ for season, tx, ty, ha in [('2017/18', 20.5, -62, 'center'), ('2024/25', 1.2, 93
                      if season == '2024/25' else
                      f'{season}: highest SNR,\ndetected late ({int(r.epiestim_lead):+d} d)',
                      xy=(r.snr, r.epiestim_lead), xytext=(tx, ty),
-                     fontsize=6.8, color=MUTED, ha=ha, va='center',
+                     fontsize=8, color=MUTED, ha=ha, va='center',
                      arrowprops=dict(arrowstyle='->', color=GRAY, lw=0.8,
                                      shrinkA=2, shrinkB=6,
                                      connectionstyle='arc3,rad=0.18'))
